@@ -25,7 +25,7 @@ class Warehouse:
         if amount <= 0:
             return False, "Кіріс саны 0-ден үлкен болуы керек."
         self.products[code].quantity += amount
-        return True, f"Кіріс: {self.products[code].name} +{amount} дана (қалдық: {self.products[code].quantity})"
+        return True, f"Кіріс тіркелді: {self.products[code].name} +{amount} дана (қалдық: {self.products[code].quantity})"
 
     def outgoing(self, code: str, amount: int):
         if code not in self.products:
