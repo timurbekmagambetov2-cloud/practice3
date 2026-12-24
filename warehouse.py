@@ -33,9 +33,13 @@ class Warehouse:
         if amount <= 0:
             return False, "Шығыс саны 0-ден үлкен болуы керек."
         if amount > self.products[code].quantity:
+
             return False, f"Шектеу [main]: {self.products[code].name} қалдықтан аспайды! Қалдық: {self.products[code].quantity}"
+
+            return False, f"Қалдық жетпейді: {self.products[code].name} қалдығы жеткіліксіз! Қолда бары: {self.products[code].quantity}"
+
         self.products[code].quantity -= amount
-        return True, f"Шығыс операциясы: {self.products[code].name} -{amount} дана (қалдық: {self.products[code].quantity})"
+        return True, f"Шығыс жасалды: {self.products[code].name} -{amount} дана (қалдық: {self.products[code].quantity})"
 
     def get_all_lines(self):
         return [str(p) for p in self.products.values()]
